@@ -64,6 +64,8 @@ jobs:
   update_html:
     runs-on: ubuntu-latest
     needs: fetch
+    outputs:
+      has_en: ${{ steps.notes.outputs.has_en }}
 
     steps:
       - uses: actions/checkout@v5
@@ -75,8 +77,44 @@ jobs:
           git fetch origin
           git reset --hard origin/main
 
+      # Ab 5.0.0 liegen die fertigen Seiten im Quell-Repo (Scripts/make-release-notes.py).
+      - name: Fetch generated release notes from source tag
+        id: notes
+        run: |
+          TAG="${{ needs.fetch.outputs.version }}"
+          BASE="https://api.github.com/repos/marcbuetti/macOS-SignatureManager/contents/ReleaseNotes"
+
+          fetch_file() {
+            curl -sSfL \
+              -H "Authorization: Bearer ${{ secrets.GH_PAT }}" \
+              -H "Accept: application/vnd.github.raw+json" \
+              "$BASE/$1?ref=$TAG" -o "$2"
+          }
+
+          if fetch_file release-notes.de.html notes.de.tmp && [ -s notes.de.tmp ]; then
+            mv notes.de.tmp releaseNotes.html
+            echo "generated=true" >> $GITHUB_OUTPUT
+            echo "✅ release-notes.de.html from $TAG"
+          else
+            rm -f notes.de.tmp
+            echo "generated=false" >> $GITHUB_OUTPUT
+            echo "ℹ️ No release-notes.de.html at $TAG – using fallback"
+          fi
+
+          if fetch_file release-notes.en.html notes.en.tmp && [ -s notes.en.tmp ]; then
+            mv notes.en.tmp releaseNotes.en.html
+            echo "has_en=true" >> $GITHUB_OUTPUT
+            echo "✅ release-notes.en.html from $TAG"
+          else
+            rm -f notes.en.tmp
+            echo "has_en=false" >> $GITHUB_OUTPUT
+            echo "ℹ️ No release-notes.en.html at $TAG"
+          fi
+
+      # ---- Fallback für alte Releases: Karte aus dem Release-Text einfügen ----
       - name: Check duplicate
         id: check
+        if: steps.notes.outputs.generated != 'true'
         run: |
           if grep -q "Version ${{ needs.fetch.outputs.version }}" releaseNotes.html; then
             echo "exists=true" >> $GITHUB_OUTPUT
@@ -85,7 +123,7 @@ jobs:
           fi
 
       - name: Update HTML
-        if: steps.check.outputs.exists == 'false'
+        if: steps.notes.outputs.generated != 'true' && steps.check.outputs.exists == 'false'
         run: |
           FILE="releaseNotes.html"
       
@@ -119,14 +157,18 @@ jobs:
           mv temp.html "$FILE"
 
       - name: Commit & Push
-        if: steps.check.outputs.exists == 'false'
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
 
           git add releaseNotes.html
-          git commit -m "Update release notes ${{ needs.fetch.outputs.version }}"
-          git push origin main
+          [ -f releaseNotes.en.html ] && git add releaseNotes.en.html
+          if git diff --cached --quiet; then
+            echo "No release notes changes"
+          else
+            git commit -m "Update release notes ${{ needs.fetch.outputs.version }}"
+            git push origin main
+          fi
 
 
   # ========================
@@ -306,6 +348,15 @@ jobs:
         run: |
           DATE=$(date -R)
 
+          NOTES_URL="https://marcbuetti.github.io/signatureManager-releases"
+          if [ "${{ needs.update_html.outputs.has_en }}" = "true" ]; then
+            # Sparkle wählt den Link passend zur Sprache; ohne xml:lang = Standard (Englisch).
+            NOTES_LINKS="<sparkle:releaseNotesLink>${NOTES_URL}/releaseNotes.en.html</sparkle:releaseNotesLink>
+                <sparkle:releaseNotesLink xml:lang=\"de\">${NOTES_URL}/releaseNotes.html</sparkle:releaseNotesLink>"
+          else
+            NOTES_LINKS="<sparkle:releaseNotesLink>${NOTES_URL}/releaseNotes.html</sparkle:releaseNotesLink>"
+          fi
+
           cat > appcast.xml <<EOF
           <?xml version="1.0" standalone="yes"?>
           <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
@@ -318,7 +369,7 @@ jobs:
                 <sparkle:version>${{ steps.build.outputs.build }}</sparkle:version>
                 <sparkle:shortVersionString>${{ needs.fetch.outputs.version }}</sparkle:shortVersionString>
                 <sparkle:minimumSystemVersion>${{ steps.build.outputs.min_os }}</sparkle:minimumSystemVersion>
-                <sparkle:releaseNotesLink>https://marcbuetti.github.io/signatureManager-releases/releaseNotes.html</sparkle:releaseNotesLink>
+                ${NOTES_LINKS}
           
                 <enclosure 
                   url="https://github.com/${{ github.repository }}/releases/download/${{ needs.fetch.outputs.version }}/${{ needs.fetch.outputs.dmg_name }}"
