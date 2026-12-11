@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>News</title><style>
+:root { color-scheme: light dark; --fg:#1d1d1f; --muted:#6e6e73; --card:#f5f5f7; --line:#d2d2d7; --accent:#0a84ff; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f5f5f7; --muted:#a1a1a6; --card:#2c2c2e; --line:#3a3a3c; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: var(--fg); background: transparent; }
+.card { background: var(--card); border-radius: 10px; overflow: hidden; }
+.head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.head .icon { font-size: 20px; color: var(--accent); }
+.head h1 { margin: 0; font-size: 14px; font-weight: 600; }
+.head p { margin: 0; color: var(--muted); }
+.body { padding: 12px 16px 16px; }
+h2 { margin: 6px 0 8px; font-size: 14px; font-weight: 600; }
+h2 time { margin-left: 8px; font-weight: 400; color: var(--muted); }
+ul { list-style: none; margin: 0 0 12px; padding: 0; }
+li { display: flex; align-items: baseline; gap: 10px; margin: 6px 0; }
+.badge { flex: none; width: 36px; text-align: center; font-size: 10px; font-weight: 700; color: #fff; border-radius: 4px; padding: 2px 0; }
+.new { background: #30a14e; }
+.fix { background: #c98a12; }
+.admin { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; background: rgba(255,149,0,.15); border: 1px solid rgba(255,149,0,.45); }
+.admin .icon { flex: none; color: #ff9500; font-weight: 700; }
+details summary { cursor: pointer; font-weight: 600; font-size: 14px; margin: 4px 0 8px; }
+</style></head>
+<body><div class="card">
+<div class="head"><span class="icon">✦</span><div><h1>News</h1><p>What’s new in your version</p></div></div>
+<div class="body"><div class="admin"><span class="icon">⚠︎</span><span>Installing this update requires administrator privileges. You may need to contact your IT department to complete the installation.</span></div><h2>Version 5.0.0<time>2026-12-11</time></h2><ul><li><span class="badge new">NEW</span><span>Signature Hub: your signatures come centrally from the Hub – with a default signature and signature packages.</span></li><li><span class="badge new">NEW</span><span>Moving from the previous rollout server to the Signature Hub happens automatically – then you assign your signatures in one step.</span></li><li><span class="badge new">NEW</span><span>Microsoft Outlook receives the Hub signatures automatically.</span></li><li><span class="badge new">NEW</span><span>Shared mailboxes: other users&#x27; signatures with their own default signature, without duplicates.</span></li><li><span class="badge new">NEW</span><span>New signatures to assign are shown in the list, as a notification and in the menu bar.</span></li><li><span class="badge new">NEW</span><span>New design for signatures, settings and the menu bar menu.</span></li><li><span class="badge new">NEW</span><span>A running update can be cancelled from the menu bar.</span></li></ul><details><summary>Older versions</summary><h2>Version 4.1.2<time>2026-10-27</time></h2><ul><li><span class="badge fix">FIX</span><span>Minor fixes and improvements.</span></li></ul><h2>Version 4.1.1<time>2026-10-26</time></h2><ul><li><span class="badge new">NEW</span><span>Ready for macOS 27 – Mail&#x27;s data folder is found automatically on every macOS version.</span></li><li><span class="badge new">NEW</span><span>Credentials are now stored in the macOS Keychain; existing settings are migrated.</span></li><li><span class="badge new">NEW</span><span>The menu bar shows whether an update is running, why the last one failed and when signatures were last updated.</span></li><li><span class="badge fix">FIX</span><span>If the connection drops, the update ends cleanly instead of getting stuck on “Updating Signatures”.</span></li><li><span class="badge fix">FIX</span><span>Without Full Disk Access the app asks for it and continues the update once it is granted.</span></li></ul></details></div>
+</div></body></html>

@@ -1,149 +1,27 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <title>Changelog</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #f5f5f7;
-            margin: 0;
-            padding: 20px;
-            color: #000;
-            color-scheme: light dark;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            body {
-                background: #1c1c1e;
-                color: #ffffff;
-            }
-
-            .card {
-                background: #2c2c2e !important;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-            }
-
-            /* 👉 Version bleibt auch im Dark Mode blau */
-            .version {
-                color: #0a84ff;
-            }
-
-            .warning {
-                background: #ff9f0a;
-                color: #000;
-            }
-        }
-
-        .container {
-            max-width: 600px;
-            margin: auto;
-        }
-
-        .card {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        /* 👉 EINZIGER farbiger Punkt */
-        .version {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: #007aff;
-        }
-
-        .changes {
-            list-style: disc;
-            padding-left: 20px;
-            margin: 0;
-        }
-
-        .changes li {
-            padding: 6px 0;
-        }
-
-        /* 👉 Bug NICHT mehr blau */
-        .bug {
-            color: inherit;
-        }
-
-        .warning {
-            background: #ff9500;
-            color: #ffffff;
-            padding: 16px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            font-size: 14px;
-            font-weight: 500;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-
-    <div class="warning">
-        Installation requires administrator privileges. You may need to contact your IT department to complete the installation.
-    </div>
-<div class="card">
-    <div class="version">Version 4.1.2</div>
-    <ul class="changes">
-        <li>Ready for macOS 27</li>
-<li>Credentials are stored in the macOS Keychain</li>
-<li>No more stuck updates when the cloud connection drops</li>
-<li>Live status in the menu bar with the reason for a failed update</li>
-<li>Asks for Full Disk Access when it is missing and continues automatically</li>
-<li>Hotfix</li>
-    </ul>
-</div>
-<div class="card">
-    <div class="version">Version 4.1.1</div>
-    <ul class="changes">
-        <li>Ready for macOS 27</li>
-<li>Credentials are stored in the macOS Keychain</li>
-<li>No more stuck updates when the cloud connection drops</li>
-<li>Live status in the menu bar with the reason for a failed update</li>
-<li>Asks for Full Disk Access when it is missing and continues automatically</li>
-    </ul>
-</div>
-<div class="card">
-    <div class="version">Version 4.1.0</div>
-    <ul class="changes">
-        <li>Auto-refresh from Cloud services before update</li>
-<li>Update failure alerts</li>
-<li>Clearer management status</li>
-<li>We are permanently improving the UI, to create the best experience for you.</li>
-    </ul>
-</div>
-<div class="card">
-    <div class="version">Version 4.0.4</div>
-    <ul class="changes">
-        <li>Bug fixes</li>
-    </ul>
-</div>
-
-    <div class="card">
-        <div class="version">Version 4.0.3</div>
-        <ul class="changes">
-            <li>Bug fix for users without password</li>
-            <li>Fixed major translation errors</li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <div class="version">Version 4.0.2</div>
-        <ul class="changes">
-            <li>
-                Critical data save bug that prevented some users from using the app
-            </li>
-        </ul>
-    </div>
-
-</div>
-
-</body>
-</html>
+<html lang="de"><head><meta charset="utf-8"><title>Neuigkeiten</title><style>
+:root { color-scheme: light dark; --fg:#1d1d1f; --muted:#6e6e73; --card:#f5f5f7; --line:#d2d2d7; --accent:#0a84ff; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f5f5f7; --muted:#a1a1a6; --card:#2c2c2e; --line:#3a3a3c; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: var(--fg); background: transparent; }
+.card { background: var(--card); border-radius: 10px; overflow: hidden; }
+.head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.head .icon { font-size: 20px; color: var(--accent); }
+.head h1 { margin: 0; font-size: 14px; font-weight: 600; }
+.head p { margin: 0; color: var(--muted); }
+.body { padding: 12px 16px 16px; }
+h2 { margin: 6px 0 8px; font-size: 14px; font-weight: 600; }
+h2 time { margin-left: 8px; font-weight: 400; color: var(--muted); }
+ul { list-style: none; margin: 0 0 12px; padding: 0; }
+li { display: flex; align-items: baseline; gap: 10px; margin: 6px 0; }
+.badge { flex: none; width: 36px; text-align: center; font-size: 10px; font-weight: 700; color: #fff; border-radius: 4px; padding: 2px 0; }
+.new { background: #30a14e; }
+.fix { background: #c98a12; }
+.admin { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; background: rgba(255,149,0,.15); border: 1px solid rgba(255,149,0,.45); }
+.admin .icon { flex: none; color: #ff9500; font-weight: 700; }
+details summary { cursor: pointer; font-weight: 600; font-size: 14px; margin: 4px 0 8px; }
+</style></head>
+<body><div class="card">
+<div class="head"><span class="icon">✦</span><div><h1>Neuigkeiten</h1><p>Was ist neu in Ihrer Version</p></div></div>
+<div class="body"><div class="admin"><span class="icon">⚠︎</span><span>Für die Installation des Updates sind Administratorrechte erforderlich. Wenden Sie sich gegebenenfalls an Ihre IT-Abteilung.</span></div><h2>Version 5.0.0<time>2026-12-11</time></h2><ul><li><span class="badge new">NEU</span><span>Signature Hub: Ihre Signaturen kommen zentral aus dem Hub – mit Standard-Signatur und Signatur-Paketen.</span></li><li><span class="badge new">NEU</span><span>Umzug vom bisherigen Rollout-Server auf den Signature Hub – automatisch, danach ordnen Sie Ihre Signaturen in einem Schritt zu.</span></li><li><span class="badge new">NEU</span><span>Microsoft Outlook erhält die Hub-Signaturen automatisch.</span></li><li><span class="badge new">NEU</span><span>Freigegebene Postfächer: Signaturen anderer Benutzer mit deren Standard-Signatur, ohne Doppelte.</span></li><li><span class="badge new">NEU</span><span>Neue Signaturen zum Zuordnen werden in der Liste, als Mitteilung und in der Menüleiste angezeigt.</span></li><li><span class="badge new">NEU</span><span>Neues Design für Signaturen, Einstellungen und das Menü in der Menüleiste.</span></li><li><span class="badge new">NEU</span><span>Ein laufendes Update lässt sich in der Menüleiste abbrechen.</span></li></ul><details><summary>Ältere Versionen</summary><h2>Version 4.1.2<time>2026-10-27</time></h2><ul><li><span class="badge fix">FIX</span><span>Kleinere Fehlerbehebungen und Verbesserungen.</span></li></ul><h2>Version 4.1.1<time>2026-10-26</time></h2><ul><li><span class="badge new">NEU</span><span>Bereit für macOS 27 – der Mail-Datenordner wird auf jeder macOS-Version automatisch gefunden.</span></li><li><span class="badge new">NEU</span><span>Zugangsdaten liegen jetzt im macOS-Schlüsselbund; bestehende Einstellungen werden übernommen.</span></li><li><span class="badge new">NEU</span><span>Die Menüleiste zeigt, ob ein Update läuft, warum das letzte fehlschlug und wann zuletzt aktualisiert wurde.</span></li><li><span class="badge fix">FIX</span><span>Bricht die Verbindung ab, endet das Update sauber statt in „Signaturen werden aktualisiert“ hängen zu bleiben.</span></li><li><span class="badge fix">FIX</span><span>Fehlt der Festplattenvollzugriff, fragt die App danach und setzt das Update fort, sobald er erteilt ist.</span></li></ul></details></div>
+</div></body></html>
